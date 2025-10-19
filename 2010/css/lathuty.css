@@ -1,0 +1,241 @@
+/* --- TẠO NẮP THƯ VÀ HIỆU ỨNG LẬT 3D (ĐÃ TỐI ƯU HIỆU ỨNG MỞ NẮP) --- */
+
+/* Đảm bảo phần này nằm trong khối .mat.sau hoặc được định vị đúng */
+#envelope-lid {
+    position: absolute;
+    width: 100%;
+    /* Chiều cao của nắp, ví dụ 52% so với chiều cao của bì thư */
+    height: 52%; 
+    top: 0; left: 0;
+    overflow: hidden; /* Quan trọng để chỉ hiển thị tam giác */
+    transform-style: preserve-3d;
+    
+    /* Đặt tâm xoay ở cạnh trên của nắp */
+    transform-origin: top center; 
+    
+    /* Transition cho hiệu ứng lật */
+    transition: transform 0.6s ease-in-out;
+    z-index: 16;
+    
+    /* Đảm bảo ban đầu nắp không bị xoay */
+    transform: rotateX(0deg); 
+}
+
+/* Đây là phần tử thực sự tạo hình tam giác của nắp */
+#envelope-lid::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    
+    /* Màu của nắp bì thư */
+    background-color: #f06292; 
+    
+    /* Tạo hình tam giác: 0 0 (góc trên trái), 100% 0 (góc trên phải), 50% 100% (điểm giữa đáy) */
+    clip-path: polygon(0 0, 100% 0, 50% 100%); 
+    
+    /* Đảm bảo không bị khuất sau khi lật */
+    backface-visibility: hidden; 
+}
+
+/* HIỆU ỨNG LẬT MỞ NẮP (TỪ GIAI ĐOẠN 3 SANG GIAI ĐOẠN 4) */
+/* Khi body có class 'opened', nắp sẽ lật ngược 180 độ lên trên */
+body.opened #envelope-lid {
+    transform: rotateX(180deg);
+}
+
+/* --- CÁC PHẦN CSS KHÁC CỦA BẠN (GIỮ NGUYÊN HOẶC ĐÃ SỬA TRƯỚC ĐÓ) --- */
+
+body {
+    background-color: #e0f2f7;
+    font-family: 'Times New Roman', Times, serif;
+    display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0;
+    overflow: hidden; perspective: 1000px;
+    transition: background-color 0.8s; /* Thêm để nền chuyển màu mượt mà */
+}
+body.opened {
+    background-color: #cce8f0; /* Làm mờ nền khi thư mở */
+}
+
+.floating-elements {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+}
+.floating-heart, .floating-star, .floating-cloud {
+    position: absolute; font-size: 20px; opacity: 0.7; animation: float 10s infinite linear; color: #4fc3f7;
+}
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } 100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Màn hình chờ */
+#loadingText {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #e0f2f7; z-index: 9999;
+    display: flex; justify-content: center; align-items: center; flex-direction: column; cursor: pointer;
+    font-size: 1.8em; color: #0288d1;
+    transition: opacity 0.5s ease-out;
+}
+#loadingText img.resimg { /* Nếu bạn có ảnh loading */
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+
+/* KHUNG BAO BÌ THƯ (Bao bọc) */
+.boicanh {
+    width: 400px; height: 300px; position: relative; cursor: pointer; z-index: 10; transition: all 0.7s ease-in-out;
+    display: none; /* Ban đầu ẩn */
+}
+/* Ẩn bì thư khi nội dung đã mở */
+body.opened .boicanh {
+    transform: translateY(-50px) scale(0.9); /* Dịch chuyển và thu nhỏ */
+    opacity: 0;
+    pointer-events: none; /* Không cho click */
+}
+
+
+/* KHỐI LẬT (CONTAINER) */
+#bithu {
+    width: 100%; height: 100%; position: absolute; transition: transform 0.8s ease-in-out;
+    transform-style: preserve-3d;
+    transform: scale(1.2);
+}
+
+/* PHẦN TỬ BÊN TRONG KHỐI LẬT */
+.mat {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px; box-sizing: border-box;
+    border: 1px solid #4fc3f7;
+    background-color: #ffffff;
+}
+
+/* MẶT TRƯỚC (TIÊU ĐỀ) */
+.mat.truoc {
+    box-shadow: 0 10px 30px rgba(79, 195, 247, 0.4);
+    z-index: 5;
+    display: flex; justify-content: center; align-items: center; flex-direction: column;
+    padding: 20px; text-align: center;
+}
+.mat.truoc h1 {
+    font-family: 'Lobster', cursive; /* Đảm bảo font Lobster hoạt động nếu đã import */
+    font-size: 1.8em;
+    color: #0288d1;
+    margin: 0;
+}
+.mat.truoc p {
+    font-size: 1em;
+    color: #555;
+    margin-top: 10px;
+}
+
+
+/* MẶT SAU (CHỨA NẮP HỒNG) */
+.mat.sau {
+    transform: rotateY(180deg);
+    z-index: 4;
+}
+
+/* KHỐI NỘI DUNG TÁCH RỜI (FIX CĂN CHỈNH VÀ KÍCH THƯỚC) */
+#letter-body {
+    background-color: #fffaf0;
+    border: 1px solid #4fc3f7;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(79, 195, 247, 0.4);
+    box-sizing: border-box;
+    z-index: 20;
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 550px;
+    height: auto; /* Để nội dung quyết định chiều cao */
+    max-height: 80vh; /* Giới hạn chiều cao để cuộn nếu quá dài */
+    max-width: 90vw;
+    padding: 20px 30px;
+    overflow-y: auto;
+    
+    opacity: 0; /* Ban đầu ẩn */
+    transform: translate(-50%, -50%) scale(0.8); /* Bắt đầu nhỏ hơn và mờ */
+    transition: opacity 0.6s 0.5s ease-out, transform 0.6s 0.5s ease-out; /* Xuất hiện mượt mà sau 0.5s */
+    pointer-events: none; /* Không cho tương tác khi ẩn */
+}
+
+/* HIỂN THỊ NỘI DUNG CHÍNH */
+body.opened #letter-body {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto; /* Cho phép tương tác khi hiện */
+}
+
+#letter-body h2 {
+    text-align: center;
+    color: #d81b60;
+}
+#letter-body p {
+    line-height: 1.6;
+    color: #333;
+    font-size: 1.1em;
+}
+#letter-body img { /* Ảnh trong nội dung thư */
+    max-width: 100%;
+    height: auto;
+    display: block; /* Tránh khoảng trắng dưới ảnh */
+    margin: 15px auto;
+    border-radius: 8px;
+}
+
+
+h1 { text-align: center; font-size: 1.5em; color: #0288d1; }
+#white {
+    width: 100%; height: 100%; position: relative; z-index: 16;
+    display: flex; justify-content: center; align-items: center; flex-direction: column;
+    backface-visibility: hidden;
+}
+
+/* Nút Đóng thư */
+#dongthu {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background-color: #f06292;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.2em;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s, background-color 0.2s;
+    z-index: 100;
+}
+#dongthu:hover {
+    transform: scale(1.05);
+    background-color: #d81b60;
+}
+
+/* Nút nhạc */
+#battatnhac {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 50px; height: 50px;
+    background-color: #4fc3f7;
+    color: white;
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 1.5em;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 100;
+    transition: background-color 0.2s;
+}
+#battatnhac:hover {
+    background-color: #0288d1;
+}
+.xoayyy {
+    animation: xoay 3s linear infinite;
+}
+@keyframes xoay {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

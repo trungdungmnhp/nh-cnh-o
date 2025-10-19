@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <title>Bạn có 1 lời nhắn 💌</title>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/webp" href="https://raw.githubusercontent.com/guiyeuthuong/love/main/uploads/1749688410048_favicon.webp">
+    <meta property="og:image" content="https://loitutraitim.github.io/img/bia.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css'>
+    
+    <style>
+        :root {
+            --primary-bg: #ffe0f0; 
+            --primary-border: #ff80ab; 
+            --primary-shadow: rgba(255, 128, 171, 0.4); 
+            --lid-color: #4fc3f7; 
+            --letter-bg: #fffaf0; 
+            --title-color: #d81b60; 
+        }
+        body {
+            background-color: var(--primary-bg);
+            font-family: 'Times New Roman', Times, serif;
+            display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0;
+            overflow: hidden; perspective: 1000px;
+            transition: background-color 0.8s;
+        }
+        body.opened { background-color: #f7d4e5; }
+        #loadingText {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary-bg); z-index: 9999;
+            display: flex; justify-content: center; align-items: center; cursor: pointer;
+        }
+        #loadingText img { max-width: 80%; max-height: 80%; }
+        .floating-elements {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+        }
+        .floating-heart, .floating-star, .floating-cloud {
+            position: absolute; font-size: 20px; opacity: 0.7;
+            animation: float 10s infinite linear alternate;
+        }
+        .floating-heart { color: #ff80ab; } 
+        .floating-star { color: #ffd700; } 
+        .floating-cloud { color: rgba(255, 255, 255, 0.8); }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-30px) rotate(15deg); }
+        }
+        .boicanh {
+            width: 400px; height: 300px; position: relative; z-index: 10;
+        }
+        body.opened .boicanh {
+            transform: translateY(-50px) scale(0.9); opacity: 0;
+            pointer-events: none; transition: transform 0.8s, opacity 0.8s;
+        }
+        #perspective { width: 100%; height: 100%; perspective: 1200px; }
+        #bithu {
+            width: 100%; height: 100%; position: absolute;
+            transform-style: preserve-3d; transition: transform 0.8s ease-in-out;
+            cursor: pointer;
+        }
+        .mat {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: 10px;
+            box-sizing: border-box; border: 1px solid var(--primary-border);
+            background-color: #ffffff;
+        }
+        .mat.truoc { z-index: 5; box-shadow: 0 10px 30px var(--primary-shadow); }
+        .mat.sau { transform: rotateY(180deg); z-index: 4; }
+        #white, #white-back {
+            width: 100%; height: 100%; display: flex;
+            justify-content: center; align-items: center; flex-direction: column;
+            text-align: center; padding: 20px; box-sizing: border-box;
+        }
+        #white h1 { font-size: 1.8em; color: var(--title-color); font-family: 'Lobster', cursive; }
+        #envelope-lid {
+            position: absolute; width: 100%; height: 52%; top: 0; left: 0;
+            transform-style: preserve-3d; transform-origin: top center;
+            transition: transform 0.6s 0.2s ease-in-out;
+            z-index: 16;
+        }
+        #envelope-lid::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; background-color: var(--lid-color);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+        body.opened #envelope-lid { transform: rotateX(180deg); }
+        #letter-body {
+            background-color: var(--letter-bg); border: 1px solid var(--primary-border);
+            border-radius: 10px; box-shadow: 0 15px 40px var(--primary-shadow);
+            box-sizing: border-box; padding: 20px 30px;
+            width: 550px; max-height: 80vh; max-width: 90vw;
+            overflow-y: auto; color: #333;
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .button {
+            position: fixed; bottom: 20px; right: 20px; padding: 10px 20px;
+            background-color: var(--title-color);
+            color: white; border-radius: 25px; cursor: pointer; font-size: 1.2em; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.2s; z-index: 100;
+        }
+        .button:hover { transform: scale(1.05); background-color: #ad1457; }
+        .nut-nhac {
+            position: fixed; bottom: 20px; left: 20px; width: 50px; height: 50px;
+            background-color: var(--lid-color);
+            color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 1.5em; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 100;
+        }
+        .xoayyy { animation: xoay 3s linear infinite; }
+        @keyframes xoay { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    
+    <textarea id="noidung" style="display:none;">TNHH KTQT(NỮ)
+
+TNHH KTQT(NAM)                               ??/??/2025
+
+Kính gửi: Các quý bà 
+
+Ngày Phụ nữ Việt Nam 20/10.
+
+Thư yêu cầu và tán dương
+Chúng tôi đã được ông Duy Minh, lãnh đạo KTQT (nam) giới thiệu quý công ty về sự chất lượng, uy tín của các quý bà.
+Đề nghị các quý bà giữ vững chỉ số "ĐÁNG YÊU" ở mức tối đa, luôn "XINH ĐẸP" và "DỄ THƯƠNG" để chúng tôi có động lực lên lớp thường xuyên. Chúng tôi cam kết cung cấp Dịch Vụ trọn đời (bao gồm cả xách đồ, mời nước, và nghe than thở) với mức phí "nụ cười" thoả đáng.
+
+Chúng tôi hy vọng tiếp tục nhận thư từ các quý bà cùng tình cảm nồng thành nhất.
+Chúc các bà có một ngày 20/10 ngọt ngào, ấm áp và hạnh phúc bên người thân và gia đình!
+
+Trân trọng</textarea>
+    
+    <input type="hidden" id="linkanh" value="https://i.ibb.co/SDhkK1F0/566345640-710919357994912-7563707553020550599-n.jpg">
+    <input type="hidden" id="chuky" value="65A Nam Sinh">
+    <input type="hidden" id="linknhac" value="https://github.com/trungdungmnhp/nh-cnh-o/raw/refs/heads/main/Untitled%20video%20-%20Made%20with%20Clipchamp.mp3">
+    
+    <div id="loadingText"><img class="resimg" src="https://raw.githubusercontent.com/guiyeuthuong/love/main/img/1751420656500_dangtaiyeuthuong.gif"/></div>
+
+    <div class="floating-elements">
+        <div class="floating-heart" style="top: 5%; left: 5%;">💖</div><div class="floating-star" style="top: 10%; left: 20%;">⭐</div><div class="floating-cloud" style="top: 8%; left: 35%;">☁️</div><div class="floating-heart" style="top: 6%; right: 10%;">💕</div><div class="floating-star" style="top: 9%; right: 25%;">🌟</div><div class="floating-heart" style="top: 35%; left: 10%;">💝</div><div class="floating-cloud" style="top: 32%; right: 15%;">🌤️</div><div class="floating-star" style="top: 38%; left: 40%;">⭐</div><div class="floating-heart" style="top: 45%; right: 5%;">💖</div><div class="floating-cloud" style="top: 42%; left: 60%;">☁️</div><div class="floating-heart" style="top: 70%; left: 8%;">💕</div><div class="floating-cloud" style="top: 75%; right: 10%;">🌤️</div><div class="floating-star" style="top: 78%; left: 30%;">🌟</div><div class="floating-heart" style="top: 85%; right: 15%;">💝</div><div class="floating-cloud" style="top: 88%; left: 50%;">☁️</div>
+    </div>
+    
+    <div class="button" id="dongthu"><span style="font-family: Lobster;">Đóng thư</span></div>
+    
+    <div class="boicanh" id="boicanh" style="display: none;">
+        <div id="perspective">
+            <div id="bithu" style="transform: rotateX(0deg) rotateY(0deg) scale(1.2);">
+                <div class="mat truoc">
+                    <div id="white">
+                        <h1><span id="tuathu">Gửi đến TNHH KTQT (Nữ)</span><span><br>---</span></h1>
+                    </div>
+                </div>
+                <div class="mat sau">
+                    <div id="envelope-lid"></div>
+                    <div id="white-back"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="letter-body" style="display:none;"></div>
+    
+    <audio id="phatnhac" loop>
+        <source id="nguonnhac" src="" type="audio/mpeg">
+    </audio>
+    <div id="battatnhac" class="nut-nhac" title="Bật/Tắt nhạc">
+        <i class="fas fa-volume-xmark"></i>
+    </div>
+    
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // --- CÁC BIẾN THAM CHIẾU ---
+            const $loadingText = $('#loadingText');
+            const $boicanh = $('#boicanh');
+            const $bithu = $('#bithu');
+            const $letterBody = $('#letter-body');
+            const $dongthu = $('#dongthu');
+            const $body = $('body');
+
+            // --- TRẠNG THÁI BAN ĐẦU ---
+            let currentState = 1; 
+            $dongthu.hide();
+
+            // --- CHUẨN BỊ NỘI DUNG THƯ ---
+            const innerContent = `
+                <div style="padding: 20px; font-family: 'Times New Roman', serif; text-align: left; line-height: 1.6; position: relative;">
+                    <img src="${$('#linkanh').val()}" alt="Ảnh kỷ niệm" style="max-width: 150px; float: right; margin-left: 20px; margin-bottom: 10px; border-radius: 8px;">
+                    <div style="white-space: pre-wrap; margin-top: 0;">${$('#noidung').val()}</div>
+                    <p style="text-align: right; font-style: italic; font-weight: bold; margin-top: 30px; clear: both;">${$('#chuky').val()}</p>
+                </div>`;
+            $letterBody.html(innerContent);
+
+            // --- HÀM CHÍNH ĐIỀU KHIỂN HIỆU ỨNG ---
+            function advanceState() {
+                if (currentState === 1) {
+                    currentState = 2;
+                    $loadingText.fadeOut(500, function() {
+                        $boicanh.fadeIn(500);
+                        $boicanh.on('click', advanceState);
+                    });
+                } else if (currentState === 2) {
+                    currentState = 3;
+                    $bithu.css('transform', 'rotateY(180deg) scale(1.2)');
+                } else if (currentState === 3) {
+                    currentState = 4;
+                    $boicanh.off('click'); 
+                    $body.addClass('opened');
+
+                    setTimeout(() => {
+                        $letterBody.fadeIn(500);
+                        $dongthu.fadeIn(500);
+                    }, 800);
+                }
+            }
+
+            // --- SỰ KIỆN CLICK ---
+            $loadingText.on('click', advanceState); 
+            $dongthu.on('click', function() {
+                $letterBody.fadeOut(500);
+                $dongthu.fadeOut(500, function() {
+                    $body.removeClass('opened'); 
+                    
+                    setTimeout(() => {
+                        currentState = 2;
+                        $bithu.css('transform', 'rotateY(0deg) scale(1.2)');
+                        $boicanh.fadeIn(500); 
+                        $boicanh.on('click', advanceState);
+                    }, 800);
+                });
+            });
+
+            // --- ĐIỀU KHIỂN NHẠC (ĐÃ TỐI ƯU) ---
+            const phatnhac = document.getElementById('phatnhac');
+            const battatnhac = document.getElementById('battatnhac');
+            const nguonnhac = document.getElementById('nguonnhac');
+            const icon = battatnhac.querySelector('i');
+            
+            // Tải link nhạc từ thẻ input
+            nguonnhac.src = $('#linknhac').val();
+            phatnhac.load();
+
+            // Hàm để thử phát nhạc
+            function tryPlayMusic() {
+                phatnhac.play().then(() => {
+                    // Thành công
+                    battatnhac.classList.add('xoayyy');
+                    icon.className = 'fas fa-music';
+                }).catch(error => {
+                    // Thất bại, thường là do chính sách của trình duyệt
+                    console.log("Trình duyệt chặn tự động phát nhạc. Chờ người dùng tương tác.");
+                });
+            }
+
+            // Bắt sự kiện click ĐẦU TIÊN trên toàn bộ trang để bật nhạc
+            $(document).one('click', function() {
+                tryPlayMusic();
+            });
+
+            // Bật/Tắt nhạc khi nhấn vào nút
+            battatnhac.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (phatnhac.paused) {
+                    phatnhac.play();
+                    battatnhac.classList.add('xoayyy');
+                    icon.className = 'fas fa-music';
+                } else {
+                    phatnhac.pause();
+                    battatnhac.classList.remove('xoayyy');
+                    icon.className = 'fas fa-volume-xmark';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
